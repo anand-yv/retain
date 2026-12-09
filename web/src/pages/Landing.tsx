@@ -5,6 +5,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/cn'
+import { LogoMark } from '@/ui/LogoMark'
 
 /* ---------- helpers ---------- */
 
@@ -42,9 +43,7 @@ function Reveal({ children, delay = 0, className }: { children: ReactNode; delay
 function Logo({ className }: { className?: string }) {
   return (
     <span className={cn('flex items-center gap-2.5 text-lg font-extrabold tracking-tight', className)}>
-      <span className="grid size-8 place-items-center rounded-md bg-accent text-accent-fg">
-        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"><path d="M6 7h12M6 12h8M6 17h12" /></svg>
-      </span>
+      <LogoMark className="size-8" />
       RETAIN
     </span>
   )

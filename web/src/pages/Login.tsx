@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { ApiError, type DevMail } from '@/api/client'
 import { useAuth } from '@/api/auth'
-import { Badge, Button, Field, PageLoader, TextInput } from '@/ui'
+import { Badge, Button, LogoMark, Field, PageLoader, TextInput } from '@/ui'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -58,9 +58,7 @@ export function LoginPage() {
     <div className="grid min-h-full place-items-center px-4 py-10">
       <div className="relative w-full max-w-md">
         <div className="mb-8 text-center">
-          <Link to="/" aria-label="Back to the Retain home page" className="mx-auto mb-4 grid size-14 place-items-center rounded-xl bg-accent text-accent-fg shadow-card">
-            <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M6 7h12M6 12h8M6 17h12" /></svg>
-          </Link>
+          <Link to="/" aria-label="Back to the Retain home page" className="mx-auto mb-4 block w-fit"><LogoMark className="size-14 shadow-card" /></Link>
           <h1 className="text-3xl font-extrabold tracking-tight">Retain</h1>
           <p className="mt-3 text-sm text-muted">Study today. Remember tomorrow. Retain forever.</p>
         </div>

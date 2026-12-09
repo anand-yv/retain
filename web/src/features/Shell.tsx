@@ -7,7 +7,7 @@ import { useSettings, useTopics } from '@/db/hooks'
 import { saveSettings } from '@/db/repo'
 import { dueTopics } from '@/domain/stats'
 import { cn } from '@/lib/cn'
-import { Button, IconButton, Tooltip } from '@/ui'
+import { Button, IconButton, LogoMark, Tooltip } from '@/ui'
 import { TopicEditorProvider, useTopicEditor } from './TopicEditor'
 import { useToday } from './hooks'
 import type { ThemePref } from '@/domain/types'
@@ -103,9 +103,7 @@ function Frame({ children }: { children: ReactNode }) {
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[232px] flex-col border-r border-border bg-surface px-3 py-4 md:flex" aria-label="Primary">
         <NavLink to="/" className="mb-5 flex items-center gap-2.5 px-2 text-lg font-extrabold tracking-tight" aria-label="Retain home">
-          <span className="grid size-8 place-items-center rounded-md bg-accent text-accent-fg">
-            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"><path d="M6 7h12M6 12h8M6 17h12" /></svg>
-          </span>
+          <LogoMark className="size-8" />
           RETAIN
         </NavLink>
         <Button variant="soft" className="mb-4 w-full justify-start" icon={<Plus className="size-4" />} onClick={() => openEditor()}>
@@ -133,9 +131,7 @@ function Frame({ children }: { children: ReactNode }) {
       <div className="md:pl-[232px]">
         <header className={cn('sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-border bg-bg/90 px-4 backdrop-blur md:px-8')}>
           <NavLink to="/" className="flex items-center gap-2 font-extrabold tracking-tight md:invisible">
-            <span className="grid size-8 place-items-center rounded-md bg-accent text-accent-fg">
-              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M6 7h12M6 12h8M6 17h12" /></svg>
-            </span>
+            <LogoMark className="size-8" />
             Retain
           </NavLink>
           <div className="flex items-center gap-1">
