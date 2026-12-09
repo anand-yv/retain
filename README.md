@@ -16,7 +16,7 @@ Open <http://localhost:8080>. Stop with `docker compose down` (data stays in the
 `docker compose down -v` erases it).
 
 **Signing in:** by default the login screen shows a "Dev inbox" card containing the code that *would* have been
-emailed; click **Use this code**. To send real emails locally, copy `.env.example` to `.env` and fill in the Mailtrap
+emailed; click **Use this code**. To send real emails locally, copy `.env.example` to `.env` and fill in the Brevo
 settings (the Playwright tests need the Dev inbox, so leave those out when running them).
 
 | Container | What | Port |
@@ -54,7 +54,7 @@ cd web    && npx playwright test   # end-to-end in Chrome; needs `docker compose
 
 ## Deploy (free tiers)
 
-Vercel (web) → Render (API, `render.yaml`) → Neon (Postgres), with login codes emailed through Mailtrap.
+Vercel (web) → Render (API, `render.yaml`) → Neon (Postgres), with login codes emailed through Brevo.
 See [DEPLOY.md](DEPLOY.md) for the step-by-step.
 
 ## Not built yet

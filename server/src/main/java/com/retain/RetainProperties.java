@@ -10,10 +10,10 @@ public record RetainProperties(
         int sessionDays,
         int codeTtlMinutes,
         int maxCodeAttempts,
-        /** "mailtrap" to send real email; empty when dev-mailbox is on. */
+        /** "brevo" to send real email; empty when dev-mailbox is on. */
         String mailProvider,
-        String mailApiToken,
-        /** Verified sender address (must belong to a domain verified in Mailtrap). */
+        String mailApiKey,
+        /** Verified sender address (must be a sender verified in Brevo). */
         String mailFrom,
         String mailFromName,
         /** Browser origins allowed to call the API from another host (e.g. the Vercel URL). */

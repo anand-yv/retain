@@ -29,10 +29,10 @@ services:
       DB_USER: retain
       DB_PASSWORD: ${POSTGRES_PASSWORD:-retain}
       # Default: the API returns the "email" so the UI shows a dummy inbox. To send real email locally, put
-      # RETAIN_DEV_MAILBOX=false, RETAIN_MAIL_PROVIDER=mailtrap, MAILTRAP_API_TOKEN=... and RETAIN_MAIL_FROM=... in .env
+      # RETAIN_DEV_MAILBOX=false, RETAIN_MAIL_PROVIDER=brevo, BREVO_API_KEY=... and RETAIN_MAIL_FROM=... in .env
       RETAIN_DEV_MAILBOX: ${RETAIN_DEV_MAILBOX:-true}
       RETAIN_MAIL_PROVIDER: ${RETAIN_MAIL_PROVIDER:-}
-      MAILTRAP_API_TOKEN: ${MAILTRAP_API_TOKEN:-}
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
       RETAIN_MAIL_FROM: ${RETAIN_MAIL_FROM:-}
       RETAIN_SECURE_COOKIES: "false" # set to true when served over HTTPS
     depends_on:
