@@ -35,5 +35,5 @@ Config files: `.env` = dev values for docker compose; `.env.prod` = prod values 
 ignored by Git. `.env.example` and `.env.prod.example` list every variable. Same variable names in every environment,
 different values.
 
-`web/vercel.json` proxies `/api/*` to `https://retain-api.onrender.com`; change that host if your Render
+`web/vercel.json` proxies `/api/*` to `https://retain-api-kp5o.onrender.com`; change that host if your Render
 service gets a different name.
