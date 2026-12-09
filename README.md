@@ -53,7 +53,7 @@ cd web    && npx playwright test   # end-to-end in Chrome; needs `docker compose
 
 ## Deploy (free tiers)
 
-Vercel (web) → Render (API, `render.yaml`) → Neon (Postgres), with login codes emailed through Brevo.
+Vercel (web) → Render (API, `render.yaml`) → Neon (Postgres), with login codes emailed through Mailtrap.
 See [DEPLOY.md](DEPLOY.md) for the step-by-step.
 
 ## Not built yet

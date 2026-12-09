@@ -21,10 +21,10 @@ services:
       - key: RETAIN_ALLOWED_ORIGINS   # the Vercel URL, e.g. https://retain.vercel.app
         sync: false
       - key: RETAIN_MAIL_PROVIDER
-        value: brevo
-      - key: BREVO_API_KEY
+        value: mailtrap
+      - key: MAILTRAP_API_TOKEN
         sync: false
-      - key: RETAIN_MAIL_FROM         # the sender address you verified in Brevo
+      - key: RETAIN_MAIL_FROM         # the sender address you on a domain verified in Mailtrap
         sync: false
       - key: RETAIN_MAIL_FROM_NAME
         value: Retain

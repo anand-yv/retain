@@ -39,9 +39,9 @@ retain:
   session-days: 30
   code-ttl-minutes: 10
   max-code-attempts: 5
-  # Real email: set RETAIN_MAIL_PROVIDER=brevo plus the three values below.
+  # Real email: set RETAIN_MAIL_PROVIDER=mailtrap plus the values below.
   mail-provider: ${RETAIN_MAIL_PROVIDER:}
-  brevo-api-key: ${BREVO_API_KEY:}
+  mail-api-token: ${MAILTRAP_API_TOKEN:}
   mail-from: ${RETAIN_MAIL_FROM:}
   mail-from-name: ${RETAIN_MAIL_FROM_NAME:Retain}
   # Comma-separated origins allowed to call the API through a proxy (the Vercel URL).
