@@ -51,12 +51,14 @@ cd web    && npx playwright test   # end-to-end in Chrome; needs `docker compose
 - **Scheduling.** FSRS-6 via [`ts-fsrs`](https://github.com/open-spaced-repetition/ts-fsrs), or a list of fixed day
   offsets (default 1, 3, 7, 14, 30, 60, 120).
 
-An in-app **Build notes** page (sidebar → *Build*) lists what was implemented and how. It is a single file,
-`web/src/pages/BuildNotes.tsx`, with removal instructions at the top.
+## Deploy (free tiers)
+
+Vercel (web) → Render (API, `render.yaml`) → Neon (Postgres), with login codes emailed through Brevo.
+See [DEPLOY.md](DEPLOY.md) for the step-by-step.
 
 ## Not built yet
 
-- Real email delivery (swap the `MailSender` implementation), Google sign-in (needs OAuth credentials)
+- Google sign-in (needs OAuth credentials)
 - Notifications / reminders
 - Image attachments (data model and sync support exist; no UI or upload endpoint)
 

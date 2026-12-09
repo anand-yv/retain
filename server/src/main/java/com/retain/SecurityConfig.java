@@ -17,7 +17,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 class SecurityConfig {
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http, AuthService auth) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity http, AuthService auth, RetainProperties props) throws Exception {
         var session = new SessionFilter(auth);
         http
                 // Stateless cookie-session API: CSRF is handled by SameSite=Lax cookies + the Origin check below.
@@ -34,7 +34,7 @@ class SecurityConfig {
                     res.getWriter().write("{\"message\":\"Not signed in\"}");
                 }))
                 .addFilterBefore(session, UsernamePasswordAuthenticationFilter.class)
-                .addFilterBefore(new OriginCheckFilter(), SessionFilter.class);
+                .addFilterBefore(new OriginCheckFilter(props.allowedOrigins()), SessionFilter.class);
         return http.build();
     }
 }

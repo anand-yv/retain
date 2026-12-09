@@ -15,7 +15,6 @@ const SchedulePage = lazy(() => import('@/pages/Schedule').then((m) => ({ defaul
 const CalendarPage = lazy(() => import('@/pages/Calendar').then((m) => ({ default: m.CalendarPage })))
 const AnalyticsPage = lazy(() => import('@/pages/Analytics').then((m) => ({ default: m.AnalyticsPage })))
 const SettingsPage = lazy(() => import('@/pages/Settings').then((m) => ({ default: m.SettingsPage })))
-const BuildNotesPage = lazy(() => import('@/pages/BuildNotes').then((m) => ({ default: m.BuildNotesPage })))
 
 function Protected() {
   const { status } = useAuth()
@@ -34,7 +33,6 @@ function Protected() {
             <Route path="calendar" element={<CalendarPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
             <Route path="settings" element={<SettingsPage />} />
-            <Route path="build-notes" element={<BuildNotesPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

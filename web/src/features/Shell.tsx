@@ -1,4 +1,4 @@
-import { BarChart3, CalendarClock, CalendarDays, CloudAlert, CloudCheck, CloudOff, FlaskConical, Layers, LayoutDashboard, Loader2, Monitor, Moon, Plus, Settings as Cog, Sparkles, Sun } from 'lucide-react'
+import { BarChart3, CalendarClock, CalendarDays, CloudAlert, CloudCheck, CloudOff, Layers, LayoutDashboard, Loader2, Monitor, Moon, Plus, Settings as Cog, Sparkles, Sun } from 'lucide-react'
 import { useEffect, type ReactNode } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/api/auth'
@@ -126,7 +126,6 @@ function Frame({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="flex flex-col gap-1 border-t border-border pt-3">
-          <RailLink to="/build-notes" label="Build notes" icon={FlaskConical} />
           <RailLink to="/settings" label="Settings" icon={Cog} />
         </div>
       </aside>

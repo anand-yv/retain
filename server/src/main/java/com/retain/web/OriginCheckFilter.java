@@ -16,11 +16,20 @@ import org.springframework.web.filter.OncePerRequestFilter;
 public class OriginCheckFilter extends OncePerRequestFilter {
     private static final Set<String> SAFE = Set.of("GET", "HEAD", "OPTIONS", "TRACE");
 
+    /** Extra origins (scheme://host[:port]) trusted to call the API, e.g. the Vercel site that proxies to us. */
+    private final Set<String> allowed;
+
+    public OriginCheckFilter(java.util.Collection<String> allowedOrigins) {
+        this.allowed = allowedOrigins.stream()
+                .map(o -> o.trim().replaceAll("/+$", "").toLowerCase(java.util.Locale.ROOT))
+                .filter(o -> !o.isEmpty()).collect(java.util.stream.Collectors.toUnmodifiableSet());
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
             throws ServletException, IOException {
         String origin = req.getHeader("Origin");
-        if (origin != null && !SAFE.contains(req.getMethod()) && !sameHost(origin, req.getHeader("Host"))) {
+        if (origin != null && !SAFE.contains(req.getMethod()) && !sameHost(origin, req.getHeader("Host")) && !allowed.contains(origin.toLowerCase(java.util.Locale.ROOT))) {
             res.setStatus(HttpServletResponse.SC_FORBIDDEN);
             res.setContentType("application/json");
             res.getWriter().write("{\"message\":\"Cross-site request blocked\"}");

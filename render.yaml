@@ -1,0 +1,30 @@
+# Render Blueprint: the Spring Boot API. Secrets (sync: false) are typed into the Render dashboard, never committed.
+services:
+  - type: web
+    name: retain-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_URL          # jdbc:postgresql://<neon-host>/<db>?sslmode=require
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: RETAIN_SECURE_COOKIES
+        value: "true"
+      - key: RETAIN_DEV_MAILBOX
+        value: "false"
+      - key: RETAIN_ALLOWED_ORIGINS   # the Vercel URL, e.g. https://retain.vercel.app
+        sync: false
+      - key: RETAIN_MAIL_PROVIDER
+        value: brevo
+      - key: BREVO_API_KEY
+        sync: false
+      - key: RETAIN_MAIL_FROM         # the sender address you verified in Brevo
+        sync: false
+      - key: RETAIN_MAIL_FROM_NAME
+        value: Retain
