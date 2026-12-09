@@ -25,6 +25,7 @@ services:
   api:
     build: ./server
     environment:
+      SPRING_PROFILES_ACTIVE: dev # the image defaults to prod; local runs use the dev profile
       DB_URL: jdbc:postgresql://db:5432/retain
       DB_USER: retain
       DB_PASSWORD: ${POSTGRES_PASSWORD:-retain}
@@ -34,7 +35,6 @@ services:
       RETAIN_MAIL_PROVIDER: ${RETAIN_MAIL_PROVIDER:-}
       BREVO_API_KEY: ${BREVO_API_KEY:-}
       RETAIN_MAIL_FROM: ${RETAIN_MAIL_FROM:-}
-      RETAIN_SECURE_COOKIES: "false" # set to true when served over HTTPS
     depends_on:
       db:
         condition: service_healthy

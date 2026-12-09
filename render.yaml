@@ -14,14 +14,10 @@ services:
         sync: false
       - key: DB_PASSWORD
         sync: false
-      - key: RETAIN_SECURE_COOKIES
-        value: "true"
-      - key: RETAIN_DEV_MAILBOX
-        value: "false"
+      - key: SPRING_PROFILES_ACTIVE   # prod: secure cookies, real email, no dev inbox (see application-prod.yml)
+        value: prod
       - key: RETAIN_ALLOWED_ORIGINS   # the Vercel URL, e.g. https://retain.vercel.app
         sync: false
-      - key: RETAIN_MAIL_PROVIDER
-        value: brevo
       - key: BREVO_API_KEY
         sync: false
       - key: RETAIN_MAIL_FROM         # the sender address you verified in Brevo

@@ -1,0 +1,24 @@
+# PROD: a public server. Every secret and address below is REQUIRED (no defaults), so a missing
+# environment variable stops the app from starting instead of silently running unsafe.
+spring:
+  datasource:
+    url: ${DB_URL}              # jdbc:postgresql://<host>/<db>?sslmode=require
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+      minimum-idle: 1
+      max-lifetime: 240000      # managed Postgres closes idle connections; recycle before that
+
+logging:
+  level:
+    root: INFO
+    com.retain: INFO
+
+retain:
+  dev-mailbox: false            # fixed: login codes must only ever go to the user's inbox
+  secure-cookies: true          # fixed: cookies only over HTTPS
+  mail-provider: brevo
+  mail-api-key: ${BREVO_API_KEY}
+  mail-from: ${RETAIN_MAIL_FROM}
+  allowed-origins: ${RETAIN_ALLOWED_ORIGINS}   # the Vercel URL, e.g. https://retain.vercel.app

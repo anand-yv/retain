@@ -5,16 +5,29 @@ Browser ──> Vercel (web + /api proxy) ──> Render (Spring Boot API) ─�
                                               └──> Brevo (login-code emails)
 ```
 
-Environment variables the API reads (set in Render, never committed):
+## Profiles
+
+The API has two Spring profiles, selected with `SPRING_PROFILES_ACTIVE`:
+
+| | `dev` (local, docker compose, `mvn spring-boot:run`) | `prod` (Render) |
+|---|---|---|
+| Config file | `application-dev.yml` | `application-prod.yml` |
+| Database | local Postgres, defaults provided | `DB_URL`/`DB_USER`/`DB_PASSWORD` **required** |
+| Login codes | shown on screen (dev inbox) unless real email is configured | emailed through Brevo only |
+| Cookies | HTTP is fine | `Secure` (HTTPS only) |
+| Missing setting | uses a default | app refuses to start |
+
+The Docker image defaults to `prod`; `docker-compose.yml` sets `dev`. The app also refuses to boot under `prod`
+if the dev inbox is on or cookies are not secure.
+
+## Variables the API needs in prod (set in Render, never committed)
 
 | Variable | Value |
 |---|---|
+| `SPRING_PROFILES_ACTIVE` | `prod` |
 | `DB_URL` | `jdbc:postgresql://<neon-host>/<db>?sslmode=require` |
 | `DB_USER`, `DB_PASSWORD` | from Neon |
-| `RETAIN_SECURE_COOKIES` | `true` |
-| `RETAIN_DEV_MAILBOX` | `false` (the app refuses to start if both this and secure cookies are `true`) |
 | `RETAIN_ALLOWED_ORIGINS` | your Vercel URL, e.g. `https://retain.vercel.app` |
-| `RETAIN_MAIL_PROVIDER` | `brevo` |
 | `BREVO_API_KEY` | Brevo API key |
 | `RETAIN_MAIL_FROM` | sender address verified in Brevo |
 

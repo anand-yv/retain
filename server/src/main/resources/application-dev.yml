@@ -1,0 +1,20 @@
+# DEV: local machine / docker compose. Convenient defaults, nothing that is safe to expose publicly.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/retain}
+    username: ${DB_USER:retain}
+    password: ${DB_PASSWORD:retain}
+
+logging:
+  level:
+    com.retain: DEBUG
+
+retain:
+  # The API hands the "email" back to the caller so the UI shows a dummy inbox. To send real email while
+  # developing, set RETAIN_DEV_MAILBOX=false, RETAIN_MAIL_PROVIDER=brevo, BREVO_API_KEY and RETAIN_MAIL_FROM.
+  dev-mailbox: ${RETAIN_DEV_MAILBOX:true}
+  secure-cookies: false
+  mail-provider: ${RETAIN_MAIL_PROVIDER:}
+  mail-api-key: ${BREVO_API_KEY:}
+  mail-from: ${RETAIN_MAIL_FROM:}
+  allowed-origins: ${RETAIN_ALLOWED_ORIGINS:http://localhost:5173}
