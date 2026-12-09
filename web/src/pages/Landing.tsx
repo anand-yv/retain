@@ -221,7 +221,7 @@ function Hero() {
             what to revise each day, right before you would have forgotten it.
           </p>
           <div className="anim-slide-up mt-8 flex flex-wrap gap-3" style={{ animationDelay: '220ms', animationFillMode: 'backwards' }}>
-            <Link to="/login" className={btnPrimary}>Start retaining, it's free <ArrowRight className="size-4" /></Link>
+            <Link to="/login" className={btnPrimary}>Start retaining <ArrowRight className="size-4" /></Link>
             <a href="#how" className={btnSecondary}>See how it works</a>
           </div>
           <ul className="anim-slide-up mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-muted" style={{ animationDelay: '300ms', animationFillMode: 'backwards' }}>
@@ -485,7 +485,7 @@ function Privacy() {
 /* ---------- FAQ ---------- */
 
 const FAQ = [
-  { q: 'Is Retain free?', a: 'Yes. Create an account with your email and start using it right away.' },
+  { q: 'What does it cost?', a: 'Retain is a young personal project and is free to use for now. Whatever happens later, your data stays yours: you can export everything from Settings at any time.' },
   { q: 'What is spaced repetition?', a: 'A study method where you revise something just before you would forget it, then wait longer each time. It is one of the best-researched ways to make memories last, and it takes far less time than re-reading.' },
   { q: 'Do I have to use flashcards?', a: 'No. You log topics with your own notes. In a revision session you try to recall the topic first, then check your notes and rate how it went.' },
   { q: 'Will it work without internet?', a: 'Yes. Your data is stored in your browser first, so you can keep logging and revising offline. It syncs when you are back online.' },
@@ -544,7 +544,7 @@ function Cta() {
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg opacity-80">Sign in with your email in under a minute and log your first topic.</p>
             <Link to="/login" className="mt-8 inline-flex h-12 items-center gap-2 rounded-md bg-hl px-7 text-base font-bold text-hl-fg transition-all hover:-translate-y-0.5 hover:brightness-95">
-              Get started free <ArrowRight className="size-4" />
+              Get started <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>
