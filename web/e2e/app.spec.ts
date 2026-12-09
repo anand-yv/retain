@@ -3,7 +3,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test'
 const email = `e2e-${Date.now()}@example.com`
 
 async function signIn(page: Page, address: string) {
-  await page.goto('/')
+  await page.goto('/revise')
   await expect(page).toHaveURL(/\/login$/)
   await page.getByLabel('Email address').fill(address)
   await page.getByRole('button', { name: 'Send verification code' }).click()
@@ -24,6 +24,14 @@ test.describe.serial('Retain end to end', () => {
   test('redirects anonymous users to login and signs in with the dev inbox code', async () => {
     await signIn(page, email)
     await expect(page.getByRole('heading', { name: 'Welcome to Retain' })).toBeVisible()
+  })
+
+  test('shows the landing page to signed-out visitors', async ({ browser }) => {
+    const p = await (await browser.newContext()).newPage()
+    await p.goto('/')
+    await expect(p.getByRole('heading', { level: 1 })).toContainText('Retain forever')
+    await p.getByRole('link', { name: 'Get started' }).first().click()
+    await expect(p).toHaveURL(/\/login$/)
   })
 
   test('rejects a wrong code', async ({ browser }) => {

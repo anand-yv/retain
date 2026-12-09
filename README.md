@@ -15,8 +15,9 @@ docker compose up -d --build
 Open <http://localhost:8080>. Stop with `docker compose down` (data stays in the `retain-pgdata` volume;
 `docker compose down -v` erases it).
 
-**Signing in:** enter any email. No real email is sent yet — the login screen shows a "Dev inbox" card containing
-the code that *would* have been emailed. Click **Use this code**.
+**Signing in:** by default the login screen shows a "Dev inbox" card containing the code that *would* have been
+emailed; click **Use this code**. To send real emails locally, copy `.env.example` to `.env` and fill in the Mailtrap
+settings (the Playwright tests need the Dev inbox, so leave those out when running them).
 
 | Container | What | Port |
 |-----------|------|------|

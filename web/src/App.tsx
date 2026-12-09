@@ -1,10 +1,11 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider, useAuth } from '@/api/auth'
 import { SyncProvider } from '@/db/sync'
 import { Shell } from '@/features/Shell'
 import { ConfirmProvider, PageLoader, ToastProvider } from '@/ui'
 import { LoginPage } from '@/pages/Login'
+import { LandingPage } from '@/pages/Landing'
 import { DashboardPage } from '@/pages/Dashboard'
 
 // Heavier pages load on demand.
@@ -18,8 +19,9 @@ const SettingsPage = lazy(() => import('@/pages/Settings').then((m) => ({ defaul
 
 function Protected() {
   const { status } = useAuth()
+  const { pathname } = useLocation()
   if (status === 'loading') return <PageLoader />
-  if (status === 'anon') return <Navigate to="/login" replace />
+  if (status === 'anon') return pathname === '/' ? <LandingPage /> : <Navigate to="/login" replace />
   return (
     <SyncProvider>
       <Shell>
