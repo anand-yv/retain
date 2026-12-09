@@ -1,0 +1,21 @@
+# Retain, PROD profile on your machine: the real prod settings (Neon database, real email, secure cookies).
+# Separate from the dev stack, so both can run at once.
+#   cp .env.prod.example .env.prod   # fill it in once
+#   docker compose -f docker-compose.prod.yml up -d --build   → http://localhost:8090
+#   docker compose -f docker-compose.prod.yml down
+name: retain-prod
+
+services:
+  api:
+    build: ./server
+    env_file: .env.prod # SPRING_PROFILES_ACTIVE=prod, DB_*, BREVO_API_KEY, RETAIN_MAIL_FROM, RETAIN_ALLOWED_ORIGINS
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    ports:
+      - "8090:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
