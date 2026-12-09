@@ -31,5 +31,9 @@ if the dev inbox is on or cookies are not secure.
 | `BREVO_API_KEY` | Brevo API key |
 | `RETAIN_MAIL_FROM` | sender address verified in Brevo |
 
+Config files: `.env` = dev values for docker compose; `.env.prod` = prod values to test the prod profile locally; both are
+ignored by Git. `.env.example` and `.env.prod.example` list every variable. Same variable names in every environment,
+different values.
+
 `web/vercel.json` proxies `/api/*` to `https://retain-api.onrender.com`; change that host if your Render
 service gets a different name.
