@@ -29,6 +29,8 @@ export interface Topic extends Base {
   parentId: string | null
   title: string
   description: string
+  /** Hidden during revision until revealed. Absent on topics saved before this field existed. */
+  answer?: string
   tags: string[]
   studiedOn: DayStr
   method: Method

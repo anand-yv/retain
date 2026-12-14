@@ -78,6 +78,7 @@ export async function deleteSubject(id: string) {
 export interface TopicInput {
   title: string
   description: string
+  answer: string
   subjectId: string
   parentId: string | null
   tags: string[]

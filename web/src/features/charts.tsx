@@ -7,12 +7,14 @@ interface Point {
 
 const W = 600
 const H = 200
-const PAD = { l: 36, r: 12, t: 12, b: 28 }
+const PAD = { l: 36, r: 24, t: 12, b: 28 }
 
-function frame(points: Point[], max: number) {
+/** `banded` gives every point its own slot (bars have width); otherwise the ends sit on the plot edges (lines). */
+function frame(points: Point[], max: number, banded = false) {
   const iw = W - PAD.l - PAD.r
   const ih = H - PAD.t - PAD.b
-  const x = (i: number) => PAD.l + (points.length === 1 ? iw / 2 : (i / (points.length - 1)) * iw)
+  const x = (i: number) =>
+    banded ? PAD.l + ((i + 0.5) / points.length) * iw : PAD.l + (points.length === 1 ? iw / 2 : (i / (points.length - 1)) * iw)
   const y = (v: number) => PAD.t + ih - (v / max) * ih
   return { x, y, ih, iw }
 }
@@ -27,7 +29,8 @@ function Axes({ points, max, fmt, y, x }: { points: Point[]; max: number; fmt: (
         </g>
       ))}
       {points.map((p, i) =>
-        i % Math.ceil(points.length / 6) === 0 || i === points.length - 1 ? (
+        // Count back from the newest point so it is always labelled without crowding its neighbour.
+        (points.length - 1 - i) % Math.ceil(points.length / 6) === 0 ? (
           <text key={i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--muted)">{p.label}</text>
         ) : null,
       )}
@@ -67,7 +70,7 @@ export function BarChart({ points, summary }: { points: Point[]; summary: string
   const id = useId()
   const top = Math.max(4, ...points.map((p) => p.value ?? 0))
   const max = Math.ceil(top / 4) * 4
-  const { x, y, iw } = frame(points, max)
+  const { x, y, iw } = frame(points, max, true)
   const bw = Math.min(28, (iw / points.length) * 0.6)
   return (
     <figure>

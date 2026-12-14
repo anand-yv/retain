@@ -176,6 +176,7 @@ export function RevisePage() {
           <div className="mb-4 flex flex-wrap items-center gap-2"><SubjectChip subject={subject} />{topic.tags.slice(0, 3).map((t) => <Badge key={t} tone="idle">#{t}</Badge>)}</div>
           <h2 className="text-3xl leading-tight font-bold tracking-tight">{topic.title}</h2>
           <p className="mt-2 text-sm text-muted">Studied {fmtDay(topic.studiedOn)}</p>
+          {topic.description.trim() && <p className="mt-4 text-[17px] leading-relaxed break-words whitespace-pre-wrap">{topic.description}</p>}
 
           <div className="mt-8 flex items-center gap-2 text-xs font-semibold tracking-wide text-muted uppercase">
             <span className={cn('grid size-5 place-items-center rounded-[4px]', revealed ? 'bg-surface-2' : 'bg-primary text-primary-fg')}>1</span> Recall
@@ -185,13 +186,14 @@ export function RevisePage() {
 
           {!revealed ? (
             <div className="my-auto py-10 text-center">
-              <p className="mb-5 text-muted">Try to remember everything you can about this topic first.</p>
-              <Button variant="primary" size="lg" icon={<Eye className="size-5" />} onClick={() => setRevealed(true)}>Show my notes <kbd className="ml-2 rounded-[3px] border border-current/30 px-1.5 text-xs">Space</kbd></Button>
+              <p className="mb-5 text-muted">Try to answer from memory first.</p>
+              <Button variant="primary" size="lg" icon={<Eye className="size-5" />} onClick={() => setRevealed(true)}>Show answer <kbd className="ml-2 rounded-[3px] border border-current/30 px-1.5 text-xs">Space</kbd></Button>
             </div>
           ) : (
             <div className="anim-fade mt-5 flex flex-1 flex-col">
               <div className="rounded-md bg-surface-2 p-4">
-                {topic.description.trim() ? <p className="text-[15px] leading-relaxed whitespace-pre-wrap">{topic.description}</p> : <p className="text-muted">You didn't write notes for this topic.</p>}
+                <h3 className="mb-1.5 text-xs font-semibold tracking-wide text-muted uppercase">Answer</h3>
+                {topic.answer?.trim() ? <p className="text-[15px] leading-relaxed break-words whitespace-pre-wrap">{topic.answer}</p> : <p className="text-muted">No answer added for this topic yet.</p>}
               </div>
               <h3 className="mt-6 mb-3 text-sm font-semibold">How well did you remember it?</h3>
               {!previews ? (
@@ -222,11 +224,11 @@ export function RevisePage() {
             <h3 className="mb-2 font-semibold">How this works</h3>
             <ol className="space-y-1.5 text-sm text-muted">
               <li><span className="font-semibold text-fg">1.</span> Recall the topic from memory.</li>
-              <li><span className="font-semibold text-fg">2.</span> Show your notes and compare.</li>
+              <li><span className="font-semibold text-fg">2.</span> Show the answer and compare.</li>
               <li><span className="font-semibold text-fg">3.</span> Pick the answer that fits. Retain schedules the next revision for you — the worse you did, the sooner it returns.</li>
             </ol>
             {remaining > 1 && <Button className="mt-4 w-full" variant="secondary" size="sm" icon={<SkipForward className="size-4" />} onClick={skip}>Skip for now</Button>}
-            <p className="mt-3 text-xs text-muted">Keys: <kbd className="rounded-[3px] bg-surface-2 px-1">Space</kbd> show notes, <kbd className="rounded-[3px] bg-surface-2 px-1">1</kbd>–<kbd className="rounded-[3px] bg-surface-2 px-1">4</kbd> rate <ArrowRight className="inline size-3" /></p>
+            <p className="mt-3 text-xs text-muted">Keys: <kbd className="rounded-[3px] bg-surface-2 px-1">Space</kbd> show answer, <kbd className="rounded-[3px] bg-surface-2 px-1">1</kbd>–<kbd className="rounded-[3px] bg-surface-2 px-1">4</kbd> rate <ArrowRight className="inline size-3" /></p>
           </Card>
 
           {upNext.length > 0 && (

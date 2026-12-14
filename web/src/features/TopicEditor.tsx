@@ -52,6 +52,7 @@ function TopicForm({ topic, subjectId, parentId, onDone }: OpenArgs & { onDone: 
 
   const [title, setTitle] = useState(topic?.title ?? '')
   const [description, setDescription] = useState(topic?.description ?? '')
+  const [answer, setAnswer] = useState(topic?.answer ?? '')
   const [subject, setSubject] = useState<string | null>(topic?.subjectId ?? subjectId ?? null)
   const [parent, setParent] = useState<string | null>(topic?.parentId ?? parentId ?? null)
   const [tags, setTags] = useState<string[]>(topic?.tags ?? [])
@@ -112,7 +113,7 @@ function TopicForm({ topic, subjectId, parentId, onDone }: OpenArgs & { onDone: 
     if (effMethod === 'fsrs' && !scheduler) return
     setSaving(true)
     try {
-      const input = { title, description, subjectId: effSubject!, parentId: parent, tags, studiedOn, method: effMethod, intervals: effIntervals }
+      const input = { title, description, answer, subjectId: effSubject!, parentId: parent, tags, studiedOn, method: effMethod, intervals: effIntervals }
       if (topic) await updateTopic(topic.id, input, scheduler)
       else await createTopic(input, scheduler)
       toast({ title: topic ? 'Topic updated' : 'Topic added', description: topic ? undefined : 'Its first revision is scheduled.' })
@@ -135,8 +136,11 @@ function TopicForm({ topic, subjectId, parentId, onDone }: OpenArgs & { onDone: 
       <Field label="Title" error={errors.title} htmlFor="topic-title">
         <TextInput id="topic-title" autoFocus value={title} maxLength={140} onChange={(e) => setTitle(e.target.value)} placeholder="What did you study?" />
       </Field>
-      <Field label="Notes" hint="This is what you'll see after you try to recall — write it so it jogs your memory." htmlFor="topic-notes">
-        <TextArea id="topic-notes" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Key points, definitions, formulas…" />
+      <Field label="Description" hint="Shown while you revise, as the question to answer." htmlFor="topic-description">
+        <TextArea id="topic-description" rows={2} className="!min-h-16" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What should you be able to explain?" />
+      </Field>
+      <Field label="Answer" hint="Stays hidden until you choose to show it." htmlFor="topic-answer">
+        <TextArea id="topic-answer" value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Key points, definitions, formulas, the solution…" />
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">

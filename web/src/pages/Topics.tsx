@@ -40,7 +40,7 @@ export function TopicsPage() {
       if (filter === 'archived') return t.archived
       if (t.archived) return false
       if (filter !== 'all' && dueStatus(t, today) !== (filter === 'due' ? 'due' : filter)) return false
-      if (q && !`${t.title} ${t.description} ${t.tags.join(' ')}`.toLowerCase().includes(q)) return false
+      if (q && !`${t.title} ${t.description} ${t.answer ?? ''} ${t.tags.join(' ')}`.toLowerCase().includes(q)) return false
       return true
     }
   }, [subjectId, tag, filter, query, today])
@@ -163,7 +163,7 @@ export function TopicsPage() {
         <div className="min-w-0 space-y-4">
           <div className="flex flex-wrap gap-2">
             <div className="min-w-48 flex-1">
-              <TextInput aria-label="Search topics" leading={<Search className="size-4" />} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search titles, notes and tags…" />
+              <TextInput aria-label="Search topics" leading={<Search className="size-4" />} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search titles, answers and tags…" />
             </div>
             <div className="w-full sm:w-44 lg:hidden">
               <Select label="Subject" value={subjectId} onChange={setSubjectId} options={[{ value: 'all', label: 'All subjects' }, ...subjects.map((s) => ({ value: s.id, label: s.name }))]} />

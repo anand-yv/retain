@@ -86,8 +86,10 @@ export function TopicDetailPage() {
       <div className="grid gap-5 lg:grid-cols-3">
         <div className="min-w-0 space-y-5 lg:col-span-2">
           <Card>
-            <h2 className="mb-2 font-semibold">Notes</h2>
-            {topic.description.trim() ? <p className="text-sm leading-relaxed whitespace-pre-wrap">{topic.description}</p> : <p className="text-sm text-muted">No notes yet. Edit the topic to add what you want to remember.</p>}
+            <h2 className="mb-2 font-semibold">Description</h2>
+            {topic.description.trim() ? <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">{topic.description}</p> : <p className="text-sm text-muted">No description yet.</p>}
+            <h2 className="mt-5 mb-2 border-t border-line pt-4 font-semibold">Answer</h2>
+            {topic.answer?.trim() ? <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">{topic.answer}</p> : <p className="text-sm text-muted">No answer yet. Edit the topic to add one.</p>}
           </Card>
 
           {children.length > 0 && (

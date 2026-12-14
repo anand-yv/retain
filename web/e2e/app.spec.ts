@@ -47,7 +47,8 @@ test.describe.serial('Retain end to end', () => {
   test('creates a subject and a topic from the quick-add dialog', async () => {
     await page.getByRole('button', { name: 'Add a topic' }).click()
     await page.getByLabel('Title').fill('Photosynthesis')
-    await page.getByLabel('Notes').fill('Light reactions, then the Calvin cycle.')
+    await page.getByLabel('Description').fill('How do plants make food?')
+    await page.getByLabel('Answer').fill('Light reactions, then the Calvin cycle.')
     await page.getByRole('button', { name: 'New subject' }).click()
     await page.getByLabel('Name').fill('Biology')
     await page.getByRole('button', { name: 'Create subject' }).click()
@@ -64,6 +65,15 @@ test.describe.serial('Retain end to end', () => {
     await page.getByRole('link', { name: /Photosynthesis/ }).click()
     await expect(page.getByRole('heading', { name: 'Photosynthesis' })).toBeVisible()
     await expect(page.getByRole('list', { name: 'Revision timeline' })).toContainText('Next revision')
+    await expect(page.getByText('Light reactions, then the Calvin cycle.')).toBeVisible()
+  })
+
+  test('revision shows the description first and the answer only after reveal', async () => {
+    const id = page.url().split('/topics/')[1]
+    await page.goto(`/revise?topic=${id}`)
+    await expect(page.getByText('How do plants make food?')).toBeVisible()
+    await expect(page.getByText('Light reactions, then the Calvin cycle.')).toBeHidden()
+    await page.getByRole('button', { name: /Show answer/ }).click()
     await expect(page.getByText('Light reactions, then the Calvin cycle.')).toBeVisible()
   })
 
