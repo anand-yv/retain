@@ -9,7 +9,9 @@ import { loadSampleData } from '@/db/sample'
 import { IntervalEditor } from '@/features/IntervalEditor'
 import { useScheduler } from '@/features/hooks'
 import { normalizeIntervals } from '@/domain/scheduler'
-import type { Method, ThemePref } from '@/domain/types'
+import type { Method } from '@/domain/types'
+import { useStartGuide } from '@/features/Guide'
+import { setTheme, useTheme, type ThemePref } from '@/lib/theme'
 import { Button, Card, NumberStepper, PageHeader, PageLoader, Segmented, useConfirm, useToast } from '@/ui'
 import { formatDistanceToNow } from 'date-fns'
 
@@ -33,6 +35,8 @@ const Row = ({ label, hint, children }: { label: string; hint?: string; children
 )
 
 export function SettingsPage() {
+  const theme = useTheme()
+  const startGuide = useStartGuide()
   const settings = useSettings()
   const scheduler = useScheduler()
   const { user, logout, deleteAccount } = useAuth()
@@ -56,11 +60,11 @@ export function SettingsPage() {
 
   return (
     <div className="max-w-4xl space-y-6">
-      <PageHeader title="Settings" subtitle="Preferences are saved to your account and synced across devices." />
+      <PageHeader title="Settings" subtitle="Scheduling preferences sync across your devices. Theme stays on this one." />
 
       <Section title="Appearance">
-        <Row label="Theme" hint="“System” follows your device.">
-          <Segmented<ThemePref> label="Theme" value={settings.theme} onChange={(theme) => void saveSettings({ theme })} options={[{ value: 'system', label: 'System' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
+        <Row label="Theme" hint="Saved on this device only. “System” follows your device.">
+          <Segmented<ThemePref> label="Theme" value={theme} onChange={setTheme} options={[{ value: 'system', label: 'System' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
         </Row>
         <Row label="Week starts on">
           <Segmented<'0' | '1'> label="Week start" value={String(settings.weekStart) as '0' | '1'} onChange={(v) => void saveSettings({ weekStart: Number(v) as 0 | 1 })} options={[{ value: '1', label: 'Monday' }, { value: '0', label: 'Sunday' }]} />
@@ -88,6 +92,10 @@ export function SettingsPage() {
         <Row label={state === 'syncing' ? 'Syncing…' : state === 'offline' ? 'Offline' : state === 'error' ? 'Last sync failed' : 'Up to date'} hint={lastSyncedAt ? `Last synced ${formatDistanceToNow(lastSyncedAt, { addSuffix: true })}` : 'Changes sync automatically when you are online.'}>
           <Button icon={<RefreshCw className={`size-4 ${state === 'syncing' ? 'animate-spin' : ''}`} />} onClick={() => void syncNow()}>Sync now</Button>
         </Row>
+      </Section>
+
+      <Section title="Help" description="A quick tour of where everything is.">
+        <Button onClick={startGuide}>Show the tour</Button>
       </Section>
 
       <Section title="Your data" description="Everything lives on this device first, then syncs to your account.">

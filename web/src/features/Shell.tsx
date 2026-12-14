@@ -1,16 +1,16 @@
+import { GuideProvider } from './Guide'
 import { BarChart3, CalendarClock, CalendarDays, CloudAlert, CloudCheck, CloudOff, Layers, LayoutDashboard, Loader2, Monitor, Moon, Plus, Settings as Cog, Sparkles, Sun } from 'lucide-react'
 import { useEffect, type ReactNode } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/api/auth'
 import { useSync } from '@/db/sync'
-import { useSettings, useTopics } from '@/db/hooks'
-import { saveSettings } from '@/db/repo'
+import { useTopics } from '@/db/hooks'
 import { dueTopics } from '@/domain/stats'
 import { cn } from '@/lib/cn'
 import { Button, IconButton, LogoMark, Tooltip } from '@/ui'
 import { TopicEditorProvider, useTopicEditor } from './TopicEditor'
 import { useToday } from './hooks'
-import type { ThemePref } from '@/domain/types'
+import { setTheme, useTheme, type ThemePref } from '@/lib/theme'
 
 const NAV = [
   { to: '/', label: 'Home', icon: LayoutDashboard, end: true },
@@ -26,19 +26,6 @@ const sideItem = (active: boolean) =>
     'relative flex items-center gap-2.5 rounded-[4px] px-2.5 py-1.5 text-[13px] font-bold transition-colors',
     active ? 'bg-primary text-primary-fg' : 'hover:bg-surface-2',
   )
-
-/** Applies the saved theme and follows the OS when set to "system". */
-function useApplyTheme(theme: ThemePref | undefined) {
-  useEffect(() => {
-    if (!theme) return
-    localStorage.setItem('retain-theme', theme)
-    const mq = matchMedia('(prefers-color-scheme: dark)')
-    const apply = () => document.documentElement.classList.toggle('dark', theme === 'dark' || (theme === 'system' && mq.matches))
-    apply()
-    mq.addEventListener('change', apply)
-    return () => mq.removeEventListener('change', apply)
-  }, [theme])
-}
 
 function SyncIndicator() {
   const { state, syncNow, lastSyncedAt } = useSync()
@@ -60,13 +47,12 @@ function SyncIndicator() {
 }
 
 function ThemeToggle() {
-  const settings = useSettings()
-  const theme = settings?.theme ?? 'system'
+  const theme = useTheme()
   const next: ThemePref = theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light'
   const Icon = theme === 'light' ? Sun : theme === 'dark' ? Moon : Monitor
   return (
     <Tooltip text={`Theme: ${theme} (click for ${next})`}>
-      <IconButton label={`Theme: ${theme}. Switch to ${next}`} onClick={() => void saveSettings({ theme: next })}>
+      <IconButton label={`Theme: ${theme}. Switch to ${next}`} onClick={() => setTheme(next)}>
         <Icon className="size-[18px]" />
       </IconButton>
     </Tooltip>
@@ -75,11 +61,9 @@ function ThemeToggle() {
 
 function Frame({ children }: { children: ReactNode }) {
   const openEditor = useTopicEditor()
-  const settings = useSettings()
   const topics = useTopics()
   const day = useToday()
   const navigate = useNavigate()
-  useApplyTheme(settings?.theme)
 
   const dueCount = topics ? dueTopics(topics, day).length : 0
 
@@ -106,13 +90,13 @@ function Frame({ children }: { children: ReactNode }) {
           <LogoMark className="size-8" />
           RETAIN
         </NavLink>
-        <Button variant="soft" className="mb-4 w-full justify-start" icon={<Plus className="size-4" />} onClick={() => openEditor()}>
+        <Button data-tour="new" variant="soft" className="mb-4 w-full justify-start" icon={<Plus className="size-4" />} onClick={() => openEditor()}>
           New topic <kbd className="ml-auto rounded-[3px] border border-fg/20 px-1.5 text-[11px]">N</kbd>
         </Button>
         <p className="mb-1.5 px-3 text-[11px] font-bold tracking-wider text-muted uppercase">Workspace</p>
         <nav className="flex flex-1 flex-col gap-1">
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={'end' in n ? n.end : false} className={({ isActive }) => sideItem(isActive)}>
+            <NavLink key={n.to} data-tour={n.to} to={n.to} end={'end' in n ? n.end : false} className={({ isActive }) => sideItem(isActive)}>
               <n.icon className="size-[18px]" />
               {n.label}
               {'badge' in n && dueCount > 0 && (
@@ -137,10 +121,10 @@ function Frame({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-1">
             <SyncIndicator />
             <ThemeToggle />
-            <IconButton label="Settings" className="md:hidden" onClick={() => navigate('/settings')}>
+            <IconButton data-tour="/settings" label="Settings" className="md:hidden" onClick={() => navigate('/settings')}>
               <Cog className="size-[18px]" />
             </IconButton>
-            <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => openEditor()} className="ml-1 md:hidden">
+            <Button data-tour="new" variant="primary" icon={<Plus className="size-4" />} onClick={() => openEditor()} className="ml-1 md:hidden">
               <span className="hidden sm:inline">New topic</span>
               <span className="sm:hidden sr-only">New topic</span>
             </Button>
@@ -154,6 +138,7 @@ function Frame({ children }: { children: ReactNode }) {
         {NAV.map((n) => (
           <NavLink
             key={n.to}
+            data-tour={n.to}
             to={n.to}
             end={'end' in n ? n.end : false}
             className={({ isActive }) => cn('relative flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-bold', isActive ? 'text-fg' : 'text-muted')}
@@ -170,7 +155,7 @@ function Frame({ children }: { children: ReactNode }) {
 
 function RailLink({ to, label, icon: Icon }: { to: string; label: string; icon: typeof Cog }) {
   return (
-    <NavLink to={to} className={({ isActive }) => sideItem(isActive)}>
+    <NavLink to={to} data-tour={to} className={({ isActive }) => sideItem(isActive)}>
       <Icon className="size-[18px]" />
       {label}
     </NavLink>
@@ -180,7 +165,9 @@ function RailLink({ to, label, icon: Icon }: { to: string; label: string; icon: 
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <TopicEditorProvider>
-      <Frame>{children}</Frame>
+      <GuideProvider>
+        <Frame>{children}</Frame>
+      </GuideProvider>
     </TopicEditorProvider>
   )
 }

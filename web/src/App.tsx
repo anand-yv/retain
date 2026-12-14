@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { AuthProvider, useAuth } from '@/api/auth'
+import { AuthProvider, hasCachedUser, useAuth } from '@/api/auth'
+import { WakeScreen } from '@/features/WakeScreen'
 import { SyncProvider } from '@/db/sync'
 import { Shell } from '@/features/Shell'
 import { ConfirmProvider, PageLoader, ToastProvider } from '@/ui'
@@ -20,7 +21,8 @@ const SettingsPage = lazy(() => import('@/pages/Settings').then((m) => ({ defaul
 function Protected() {
   const { status } = useAuth()
   const { pathname } = useLocation()
-  if (status === 'loading') return <PageLoader />
+  // Visitors who never signed in here get the landing page at once: it doesn't need the server.
+  if (status === 'loading') return pathname === '/' && !hasCachedUser() ? <LandingPage /> : <WakeScreen />
   if (status === 'anon') return pathname === '/' ? <LandingPage /> : <Navigate to="/login" replace />
   return (
     <SyncProvider>

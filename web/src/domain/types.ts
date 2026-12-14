@@ -64,8 +64,6 @@ export interface Plan extends Base {
   topicId: string | null
 }
 
-export type ThemePref = 'system' | 'light' | 'dark'
-
 export interface Settings extends Base {
   defaultMethod: Method
   defaultIntervals: number[]
@@ -73,7 +71,6 @@ export interface Settings extends Base {
   /** 0 = unlimited. */
   dailyLimit: number
   weekStart: 0 | 1
-  theme: ThemePref
 }
 
 /** Reserved for the future image-attachment feature: stored and synced, no UI yet. */

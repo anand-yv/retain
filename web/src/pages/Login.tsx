@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { ApiError, type DevMail } from '@/api/client'
 import { useAuth } from '@/api/auth'
-import { Badge, Button, LogoMark, Field, PageLoader, TextInput } from '@/ui'
+import { Badge, Button, LogoMark, Field, TextInput } from '@/ui'
+import { WakeNotice, WakeScreen } from '@/features/WakeScreen'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -23,7 +24,7 @@ export function LoginPage() {
     return () => clearTimeout(id)
   }, [cooldown])
 
-  if (status === 'loading') return <PageLoader />
+  if (status === 'loading') return <WakeScreen />
   if (status === 'authed') return <Navigate to="/" replace />
 
   const send = async () => {
@@ -82,6 +83,7 @@ export function LoginPage() {
               <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy}>
                 Send verification code
               </Button>
+              {busy && <WakeNotice />}
             </form>
           ) : (
             <form

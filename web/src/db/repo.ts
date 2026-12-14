@@ -30,7 +30,6 @@ export function defaultSettings(): Settings {
     desiredRetention: 0.9,
     dailyLimit: 0,
     weekStart: 1,
-    theme: 'system',
     updatedAt: 0,
     deletedAt: null,
     dirty: 0,

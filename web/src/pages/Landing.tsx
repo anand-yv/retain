@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/cn'
 import { LogoMark } from '@/ui/LogoMark'
+import { setTheme, useIsDark } from '@/lib/theme'
 
 /* ---------- helpers ---------- */
 
@@ -60,13 +61,8 @@ function Eyebrow({ children }: { children: ReactNode }) {
 /* ---------- nav ---------- */
 
 function ThemeSwitch() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
-  const toggle = () => {
-    const next = !dark
-    document.documentElement.classList.toggle('dark', next)
-    localStorage.setItem('retain-theme', next ? 'dark' : 'light')
-    setDark(next)
-  }
+  const dark = useIsDark()
+  const toggle = () => setTheme(dark ? 'light' : 'dark')
   return (
     <button
       type="button"

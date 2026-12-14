@@ -10,6 +10,9 @@ async function signIn(page: Page, address: string) {
   await expect(page.getByText('Dev inbox')).toBeVisible()
   await page.getByRole('button', { name: 'Use this code' }).click()
   await expect(page).toHaveURL(/localhost:\d+\/$/)
+  // Every new browser sees the first-run tour once.
+  await page.getByRole('button', { name: 'Skip tour' }).click()
+  await expect(page.getByRole('dialog')).toBeHidden()
 }
 
 test.describe.serial('Retain end to end', () => {
@@ -24,6 +27,25 @@ test.describe.serial('Retain end to end', () => {
   test('redirects anonymous users to login and signs in with the dev inbox code', async () => {
     await signIn(page, email)
     await expect(page.getByRole('heading', { name: 'Welcome to Retain' })).toBeVisible()
+  })
+
+  test('the guide stays dismissed after a reload', async () => {
+    await page.reload()
+    await expect(page.getByRole('heading', { name: 'Welcome to Retain' })).toBeVisible()
+    await expect(page.getByRole('dialog')).toBeHidden()
+  })
+
+  test('the tour highlights real controls and can be replayed', async () => {
+    await page.getByRole('link', { name: 'Settings' }).first().click()
+    await page.getByRole('button', { name: 'Show the tour' }).click()
+    await page.getByRole('button', { name: 'Show me around' }).click()
+    await page.getByRole('button', { name: 'Next' }).click()
+    await page.getByRole('button', { name: 'Click Topics to open it' }).click()
+    await expect(page).toHaveURL(/\/topics$/)
+    await expect(page.getByRole('dialog', { name: 'Revise' })).toBeVisible()
+    await page.getByRole('button', { name: 'Skip tour' }).click()
+    await expect(page.getByRole('dialog')).toBeHidden()
+    await expect(page).toHaveURL(/localhost:\d+\/$/)
   })
 
   test('shows the landing page to signed-out visitors', async ({ browser }) => {
